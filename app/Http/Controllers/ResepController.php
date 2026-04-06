@@ -7,11 +7,13 @@ use Illuminate\Support\Facades\Http;
 
 class ResepController extends Controller
 {
-    public function index() {
+    public function index()
+    {
         return view('resep');
     }
 
-    public function cari(Request $request) {
+    public function cari(Request $request)
+    {
         $keyword = $request->q;
 
         $response = Http::get("https://www.themealdb.com/api/json/v1/1/search.php?s=$keyword");
@@ -20,7 +22,8 @@ class ResepController extends Controller
         return view('resep', ['meals' => $data['meals'] ?? []]);
     }
 
-    public function detail($id) {
+    public function detail($id)
+    {
         $response = Http::get("https://www.themealdb.com/api/json/v1/1/lookup.php?i=$id");
         $data = $response->json();
 

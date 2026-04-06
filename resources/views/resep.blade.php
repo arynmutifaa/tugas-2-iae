@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Dishly Recipes</title>
 
@@ -51,7 +52,7 @@
             background: white;
             border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
             transition: 0.3s;
         }
 
@@ -73,36 +74,32 @@
             text-decoration: none;
             color: #ff6b6b;
         }
-        
     </style>
 </head>
 
 <body>
-
-<div class="container">
-    <h1>Dishly Recipes</h1>
-
-    <form action="/cari" method="GET" class="search">
-        <input type="text" name="q" placeholder="Cari makanan...">
-        <button>Cari</button>
-    </form>
-
-    <div class="grid">
-        @if(isset($meals))
-            @foreach($meals as $meal)
-                <a href="/detail/{{ $meal['idMeal'] }}">
-                    <div class="card">
-                        <img src="{{ $meal['strMealThumb'] }}">
-                        <div class="card-body">
-                            <h3>{{ $meal['strMeal'] }}</h3>
-                            <p>{{ $meal['strCategory'] }}</p>
+    <div class="container">
+        <h1>Dishly Recipes</h1>
+        <form action="/cari" method="GET" class="search">
+            <input type="text" name="q" placeholder="Cari makanan...">
+            <button>Cari</button>
+        </form>
+        <div class="grid">
+            @if (isset($meals))
+                @foreach ($meals as $meal)
+                    <a href="/detail/{{ $meal['idMeal'] }}">
+                        <div class="card">
+                            <img src="{{ $meal['strMealThumb'] }}">
+                            <div class="card-body">
+                                <h3>{{ $meal['strMeal'] }}</h3>
+                                <p>{{ $meal['strCategory'] }}</p>
+                            </div>
                         </div>
-                    </div>
-                </a>
-            @endforeach
-        @endif
+                    </a>
+                @endforeach
+            @endif
+        </div>
     </div>
-</div>
-
 </body>
+
 </html>
